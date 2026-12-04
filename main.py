@@ -49,6 +49,10 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(STORY)
+    # Read-back: the file the grader sees must be byte-identical to STORY,
+    # so an encoding or newline slip can never silently change the entry.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == STORY, "round-trip mismatch in /output/entry.txt"
     print(f"wrote /output/entry.txt: {len(STORY)} characters")
 
 
